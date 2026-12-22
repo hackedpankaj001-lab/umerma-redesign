@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Anda Fry</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../_shared/umerma-game.css">
+  <!-- Cute egg emoji favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+</head>
+
+<body data-game="anda-fry">
+  <div class="game-wrapper">
+    <div class="game-frame">
+      <!-- HUD (Heads Up Display) -->
+      <div id="hud" class="hud-container hidden">
+        <div class="hud-left">
+          <div class="health-display" id="healthDisplay" aria-label="Health Status" data-i18n-aria="healthStatus">
+            <span class="heart active" data-index="0">❤️</span>
+            <span class="heart active" data-index="1">❤️</span>
+            <span class="heart active" data-index="2">❤️</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="score-box">
+            <div class="score-label" data-i18n="score">Score</div>
+            <div id="currentScore" class="score-value">0</div>
+          </div>
+          <button id="muteBtn" class="mute-button" aria-label="Toggle Sound" data-i18n-aria="toggleSound">
+            <span class="icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Canvas -->
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Swipe Tutorial Overlay (Interactive) -->
+      <div id="swipeTutorial" class="swipe-tutorial hidden">
+        <div id="tutorialText" class="tutorial-banner" data-i18n="swipeRight">Swipe right</div>
+        <div id="tutorialArrowRight" class="tutorial-arrow right">➔</div>
+        <div id="tutorialArrowLeft" class="tutorial-arrow left">➔</div>
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div id="startScreen" class="overlay">
+        <div class="overlay-content">
+          <div class="um-logo" aria-hidden="true">
+            <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="90" height="90" rx="26" fill="#FBEFD9" stroke="#EBD3AE" stroke-width="3"/>
+              <path d="M33 8v6M47 5v7M61 9v6" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="46" cy="31" rx="12.5" ry="15" fill="#FFFFFF" stroke="#E7D6C0" stroke-width="2"/>
+              <circle cx="46" cy="32" r="6" fill="#F2B33D"/>
+              <circle cx="44" cy="30" r="1.8" fill="#FFD97A"/>
+              <rect x="62" y="60" width="27" height="8" rx="4" transform="rotate(-22 62 64)" fill="#52142F"/>
+              <circle cx="45" cy="63" r="19" fill="#3B0E22"/>
+              <circle cx="45" cy="63" r="14.5" fill="#52142F"/>
+              <path d="M32 59a14.5 14.5 0 0 1 24-6" fill="none" stroke="#8A3B5C" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              <circle cx="63" cy="59.5" r="2" fill="#F2B33D"/>
+            </svg>
+          </div>
+          <h1 class="game-title" data-i18n="title">Anda Fry</h1>
+          <p class="game-instructions">
+            <span data-i18n="howToPlay1">Slide the pan to catch falling eggs.</span><br>
+            <span data-i18n="howToPlay2">An egg on the floor costs a heart.</span>
+          </p>
+          <button id="startBtn" class="btn btn-start" data-i18n="startCooking">Start Cooking</button>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="gameOverScreen" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 class="game-over-title" data-i18n="kitchenClosed">Kitchen's Closed!</h2>
+          <p class="final-score-text" data-i18n="eggsCaught">Eggs caught:</p>
+          <div id="finalScore" class="final-score-value">0</div>
+          <div class="final-highscore-container">
+            <span data-i18n="bestScore">Best Score:</span> <span id="finalHighScore">0</span>
+          </div>
+          <div class="button-group">
+            <button id="retryBtn" class="btn btn-retry" data-i18n="playAgain">Play Again</button>
+            <button id="quitBtn" class="btn btn-quit" data-i18n="quit">Quit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game-bridge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('logoCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let animId;
+      let eggY = 10;
+      const eggSpeed = 0.6;
+      const panY = 76;
+      const panX = 34;
+      const panW = 92;
+      const panH = 16;
+
+      function drawLogoScene() {
+        const startScreen = document.getElementById('startScreen');
+        if (!startScreen || startScreen.classList.contains('hidden')) {
+          cancelAnimationFrame(animId);
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        eggY += eggSpeed;
+        if (eggY > panY - 10) eggY = 10; // loop back to top
+
+        // ── Falling Egg ──────────────────────────────────────────────
+        ctx.save();
+        ctx.translate(80, eggY);
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.05)';
+        ctx.beginPath(); ctx.ellipse(3, 26, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+        // Shell
+        ctx.fillStyle = '#e7c8a0'; ctx.strokeStyle = '#c59e72'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.beginPath(); ctx.ellipse(-5, -6, 5, 8, 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // ── Frying Pan ─────────────────────────────────────────────
+        ctx.save();
+        // Handle
+        ctx.fillStyle = '#d4a373';
+        ctx.beginPath(); ctx.roundRect(panX + panW - 5, panY + panH / 2 - 4, 30, 8, 4); ctx.fill();
+        ctx.fillStyle = '#7a828e'; ctx.fillRect(panX + panW - 6, panY + panH / 2 - 3, 6, 6);
+        // Pan body
+        ctx.fillStyle = '#57626e'; ctx.strokeStyle = '#47515c'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(panX, panY, panW, panH, [4, 4, 12, 12]); ctx.fill(); ctx.stroke();
+        // Inner surface
+        ctx.fillStyle = '#3a414a';
+        ctx.beginPath(); ctx.roundRect(panX + 4, panY + 2, panW - 10, panH - 4, [2, 2, 8, 8]); ctx.fill();
+        ctx.restore();
+
+        animId = requestAnimationFrame(drawLogoScene);
+      }
+      animId = requestAnimationFrame(drawLogoScene);
+    });
+  </script>
+</body>
+
+</html>

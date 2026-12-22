@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kira</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../_shared/umerma-game.css">
+  <!-- Cute bug emoji favicon to silence 404 requests -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪲</text></svg>">
+</head>
+
+<body data-game="kira">
+  <div class="game-wrapper">
+    <div class="game-frame">
+      <!-- HUD (Heads Up Display) -->
+      <div id="hud" class="hud-container hidden">
+        <div class="hud-left">
+          <div class="health-display" id="healthDisplay" aria-label="Health Status" data-i18n-aria="healthStatus">
+            <!-- SVG Hearts dynamically updated by JS -->
+            <span class="heart active" data-index="0">❤️</span>
+            <span class="heart active" data-index="1">❤️</span>
+            <span class="heart active" data-index="2">❤️</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="score-box">
+            <div class="score-label" data-i18n="score">Score</div>
+            <div id="currentScore" class="score-value">0</div>
+          </div>
+          <button id="muteBtn" class="mute-button" aria-label="Toggle Sound" data-i18n-aria="toggleSound">
+            <span class="icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Canvas -->
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Start Screen Overlay -->
+      <div id="startScreen" class="overlay">
+        <div class="overlay-content">
+          <div class="um-logo" aria-hidden="true">
+            <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="90" height="90" rx="26" fill="#E6F2E4" stroke="#C7DEC1" stroke-width="3"/>
+              <circle cx="48" cy="50" r="33" fill="none" stroke="#B08A9C" stroke-width="2.2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".8"/>
+              <path d="M40 21 Q34 11 26 12" fill="none" stroke="#52142F" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M52 21 Q58 11 66 12" fill="none" stroke="#52142F" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="25" cy="12" r="3.2" fill="#F2B33D"/>
+              <circle cx="67" cy="12" r="3.2" fill="#F2B33D"/>
+              <path d="M29 46 L20 42 M28 55 L18 55 M29 64 L20 68" stroke="#52142F" stroke-width="3" stroke-linecap="round"/>
+              <path d="M63 46 L72 42 M64 55 L74 55 M63 64 L72 68" stroke="#52142F" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="46" cy="55" rx="20" ry="21" fill="#2E7D32"/>
+              <path d="M46 43 V76" stroke="#1F5B23" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="36" cy="50" r="4" fill="#F2B33D"/>
+              <circle cx="56" cy="50" r="4" fill="#F2B33D"/>
+              <circle cx="36" cy="63" r="4" fill="#F2B33D"/>
+              <circle cx="56" cy="63" r="4" fill="#F2B33D"/>
+              <circle cx="46" cy="30" r="11.5" fill="#52142F"/>
+              <circle cx="41.5" cy="29" r="3.8" fill="#FFFFFF"/>
+              <circle cx="50.5" cy="29" r="3.8" fill="#FFFFFF"/>
+              <circle cx="42.6" cy="29.4" r="1.9" fill="#24151C"/>
+              <circle cx="51.6" cy="29.4" r="1.9" fill="#24151C"/>
+            </svg>
+          </div>
+          <h1 class="game-title" data-i18n="title">Kira</h1>
+          <p class="game-instructions">
+            <span data-i18n="howToPlay1">Tap the bugs to score.</span><br>
+            <span data-i18n="howToPlay2">Tapping empty space costs a heart.</span>
+          </p>
+          <button id="startBtn" class="btn btn-start" data-i18n="startGame">Start Game</button>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="gameOverScreen" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 class="game-over-title" data-i18n="wellDone">Well Done!</h2>
+          <p class="final-score-text" data-i18n="youScored">You scored:</p>
+          <div id="finalScore" class="final-score-value">0</div>
+          <div class="final-highscore-container">
+            <span data-i18n="bestScore">Best Score:</span> <span id="finalHighScore">0</span>
+          </div>
+          <div class="button-group">
+            <button id="retryBtn" class="btn btn-retry" data-i18n="playAgain">Play Again</button>
+            <button id="quitBtn" class="btn btn-quit" data-i18n="quit">Quit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game-bridge.js"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>

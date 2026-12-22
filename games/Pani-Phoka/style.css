@@ -1,0 +1,583 @@
+/* Playful Water-Bubble Light Theme Design System for Bubble Pop Typist */
+
+/* Bubble characters use Atkinson Hyperlegible (SIL Open Font License, Braille
+   Institute), which keeps look-alikes distinct: I has serifs, l has a tail, 0 is
+   slashed. Embedded and subset to just the game's characters so it works offline. */
+@font-face {
+  font-family: 'BubbleChars';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+
+:root {
+  /* Soft, bubbly, clean light pastel palette */
+  --bg-gradient-start: #e0f2fe; /* light sky blue */
+  --bg-gradient-end: #f0fdf4; /* light pastel mint */
+  --game-bg: #f8fafc; /* slate-50 warm clean white */
+  --text-dark: #1e293b; /* slate-800 */
+  --text-muted: #475569; /* slate-500 */
+  --primary-btn: #38bdf8; /* sky-400 bubble blue */
+  --primary-btn-hover: #0ea5e9; /* sky-500 */
+  --secondary-btn: #34d399; /* emerald-400 */
+  --secondary-btn-hover: #059669; /* emerald-600 */
+  --quit-btn: #cbd5e1; /* slate-300 */
+  --quit-btn-hover: #94a3b8; /* slate-400 */
+  
+  --bubble-border: rgba(56, 189, 248, 0.4);
+  --bubble-gloss: rgba(255, 255, 255, 0.6);
+  --hud-bg: rgba(255, 255, 255, 0.85);
+  --shadow-color: rgba(148, 163, 184, 0.15);
+  
+  --font-main: 'Quicksand', 'Mukta', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  font-family: var(--font-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-dark);
+}
+
+/* Hidden keyboard input element */
+#hiddenKeyboardInput {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -999;
+}
+
+/* Outer wrapper to center the mobile view on desktop */
+.game-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* Portrait mobile aspect ratio frame */
+.game-frame {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 860px;
+  aspect-ratio: 9 / 19;
+  background-color: var(--game-bg);
+  border-radius: 36px;
+  box-shadow: 0 20px 50px var(--shadow-color);
+  border: 8px solid #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure the canvas fills the frame */
+#gameCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* HUD Overlay */
+.hud-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  background: var(--hud-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Show-keyboard hint button (above canvas, below overlays) */
+.keyboard-button {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) scale(1);
+  z-index: 15;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--primary-btn);
+  color: #0f172a;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+  /* Delay appearing so it doesn't flash while the keyboard is animating open */
+  transition: opacity 0.25s ease 0.4s, transform 0.25s ease 0.4s;
+  animation: keyboard-pulse 1.6s ease-in-out infinite;
+}
+
+.keyboard-button:active {
+  background-color: var(--primary-btn-hover);
+}
+
+/* Hide instantly with a quick scale-down (no delay) */
+.keyboard-button.hidden {
+  opacity: 0;
+  transform: translateX(-50%) scale(0);
+  pointer-events: none;
+  transition: opacity 0.12s ease-in, transform 0.12s ease-in;
+  animation: none;
+}
+
+@keyframes keyboard-pulse {
+  0%, 100% { box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35); }
+  50% { box-shadow: 0 8px 28px rgba(56, 189, 248, 0.7); }
+}
+
+.hud-container.hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+}
+
+.health-display {
+  display: flex;
+  gap: 6px;
+}
+
+.heart {
+  font-size: 22px;
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.heart.lost {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.heart.shake {
+  animation: heartShake 0.4s ease;
+}
+
+@keyframes heartShake {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.3) rotate(-15deg); }
+  50% { transform: scale(1.3) rotate(15deg); }
+  75% { transform: scale(1.1) rotate(-5deg); }
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-box {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 4px 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  gap: 6px;
+}
+
+.score-label {
+  font-size: 17px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1;
+}
+
+.score-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+
+.mute-button {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.mute-button:hover {
+  transform: scale(1.05);
+  background: #f7fafc;
+}
+
+.mute-button:active {
+  transform: scale(0.95);
+}
+
+.mute-button.muted .icon {
+  filter: grayscale(100%) opacity(0.5);
+}
+
+/* Screen Overlays (Start/Game Over) */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(248, 250, 252, 0.96); /* Slate 50 background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  padding: 24px;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-content {
+  width: 100%;
+  max-width: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: floatIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Bouncy bubble logo */
+.logo-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: -5px;
+}
+
+.logo-emoji {
+  font-size: 3.8rem;
+  display: inline-block;
+}
+
+.bubble-anim {
+  animation: bubbleFloat 3s infinite ease-in-out;
+}
+
+.letter-anim {
+  animation: letterBounce 3s infinite ease-in-out;
+  color: #38bdf8;
+  font-weight: 700;
+  text-shadow: 2px 2px 0px #bae6fd;
+}
+
+.game-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+/* Short "how to play" line under the title */
+.game-tagline {
+  max-width: 310px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-top: -8px;
+}
+
+/* Configuration Panel style */
+.mode-selection-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Bubble-style mode buttons: glossy pill with a white rim, inner shading and
+   a soft glow. Colors come from per-mode variables so .btn can't override them. */
+.btn.btn-mode {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  height: 64px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between; /* Mode name left, sample bubbles right */
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 0 28px;
+  color: #0f172a;
+  text-shadow: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background:
+    radial-gradient(120% 140% at 25% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(165deg, var(--bubble-light), var(--bubble-deep));
+  box-shadow:
+    inset 0 -3px 6px rgba(0, 0, 0, 0.06),
+    0 6px 14px var(--bubble-glow);
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+}
+
+/* Faint gloss streak along the top edge, like the in-game bubbles */
+.btn.btn-mode::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: 6px;
+  left: 24px;
+  width: 30%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+}
+
+.btn.btn-mode:active {
+  transform: scale(0.96);
+}
+
+.btn-mode .mode-name {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-letters {
+  --bubble-light: #4cc5f9;
+  --bubble-deep: #22aef0;
+  --bubble-glow: rgba(14, 165, 233, 0.18);
+}
+
+.btn-numbers {
+  --bubble-light: #c9a2fb;
+  --bubble-deep: #b57af8;
+  --bubble-glow: rgba(147, 51, 234, 0.16);
+}
+
+.btn-symbols {
+  --bubble-light: #45d9a3;
+  --bubble-deep: #26c08a;
+  --bubble-glow: rgba(5, 150, 105, 0.16);
+}
+
+/* Sample characters for each mode, drawn as mini bubbles */
+.mode-chars {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+}
+
+.char-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.45) 35%, rgba(255, 255, 255, 0.25) 90%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #0f172a;
+  font-family: 'BubbleChars', var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+/* Button style system */
+.btn {
+  width: 100%;
+  max-width: 260px;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+  font-family: var(--font-main);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-start {
+  background-color: var(--primary-btn);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+}
+
+.btn-start:hover {
+  background-color: var(--primary-btn-hover);
+}
+
+.btn-retry {
+  background-color: var(--secondary-btn);
+  box-shadow: 0 8px 20px rgba(52, 211, 153, 0.3);
+}
+
+.btn-retry:hover {
+  background-color: var(--secondary-btn-hover);
+}
+
+.btn-quit {
+  background-color: var(--quit-btn);
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.15);
+  color: #334155;
+}
+
+.btn-quit:hover {
+  background-color: var(--quit-btn-hover);
+}
+
+/* Game Over Styles */
+.game-over-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #dc2626; /* red-500 */
+}
+
+.final-score-text {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: -10px;
+  font-weight: 600;
+}
+
+.final-score-value {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  animation: popScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.final-highscore-container {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #92400e; /* amber-600 */
+  background-color: #fef3c7;
+  padding: 8px 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #fde68a;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+/* Animation Keyframes */
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.04) rotate(3deg);
+  }
+}
+
+@keyframes letterBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(0.95);
+  }
+}
+
+@keyframes popScale {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Very narrow screens (below the app's 390px layout): tighten the score bar
+   so three hearts, a 4-digit score and the sound button still fit. */
+@media (max-width: 379px) {
+  .heart { font-size: 20px; }
+  .score-label { font-size: 15px; }
+  .score-value { font-size: 24px; }
+}

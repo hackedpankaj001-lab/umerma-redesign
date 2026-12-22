@@ -1,0 +1,149 @@
+/**
+ * GameI18n - Translates this game's text. Self-contained, so the game is
+ * localized the same way whether it is bundled in the app, served from a URL,
+ * or opened directly in a browser.
+ *
+ * Language: `?lang=` in the URL, then `window.GAME_LOCALE` (set by the app),
+ * then `<html lang>`, else English. Text in the page is marked with
+ * `data-i18n="key"` (and `data-i18n-aria="key"` for aria-labels).
+ */
+const GameI18n = {
+  lang: 'en',
+  strings: { en: {} },
+
+  /** @param {Object<string, Object<string, string>>} strings per-language text */
+  init(strings) {
+    this.strings = strings;
+    const requested = new URLSearchParams(window.location.search).get('lang') ||
+      window.GAME_LOCALE || document.documentElement.lang || 'en';
+    this.lang = strings[requested] ? requested : 'en';
+    document.documentElement.lang = this.lang;
+    this.apply();
+  },
+
+  /** Text for `key` in the current language, falling back to English; undefined if neither has it. */
+  lookup(key) {
+    return (this.strings[this.lang] || {})[key] ?? this.strings.en[key];
+  },
+
+  /** Like lookup(), but never empty: falls back to the key itself. */
+  t(key) {
+    return this.lookup(key) ?? key;
+  },
+
+  /** A number written with the current language's digits (१२३ in Nepali). */
+  num(value) {
+    const text = String(value);
+    return this.lang === 'ne' ? text.replace(/[0-9]/g, (d) => '०१२३४५६७८९'[d]) : text;
+  },
+
+  /** Fills every marked element under `root` with its translated text; an
+   * element with no translation keeps the text already in the page. */
+  apply(root = document) {
+    root.querySelectorAll('[data-i18n]').forEach((el) => {
+      const text = this.lookup(el.dataset.i18n);
+      if (text !== undefined) el.textContent = text;
+    });
+    root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const text = this.lookup(el.dataset.i18nAria);
+      if (text !== undefined) el.setAttribute('aria-label', text);
+    });
+  },
+};
+
+/**
+ * GameBridge - Connects Icon Match HTML game to Flutter WebView Shell
+ */
+class GameBridge {
+  static init(gameInstance) {
+    this.game = gameInstance;
+
+    // Attach functions globally for Flutter or console access
+    window.setHighScore = (value) => this.setHighScore(value);
+    window.getGameStatus = () => this.getGameStatus();
+    window.setGameScore = (value) => this.setGameScore(value);
+    window.setGameHealth = (value) => this.setGameHealth(value);
+
+    console.log("[GameBridge] Connected to Icon Match!");
+  }
+
+  /**
+   * Sends the final game score to Flutter when the game is completed.
+   */
+  static sendGameOver(finalScore) {
+    if (window.IconMatchChannel && typeof window.IconMatchChannel.postMessage === 'function') {
+      window.IconMatchChannel.postMessage(finalScore.toString());
+      console.log(`[GameBridge] Score posted to Flutter: ${finalScore}`);
+    } else {
+      console.log(`[GameBridge] Game Over score: ${finalScore} (Flutter channel inactive)`);
+    }
+  }
+
+  /**
+   * Tells Flutter WebView to close the game simulation.
+   */
+  static sendQuit() {
+    if (window.IconMatchChannel && typeof window.IconMatchChannel.postMessage === 'function') {
+      window.IconMatchChannel.postMessage('quit');
+      console.log("[GameBridge] Quit request posted to Flutter");
+    } else {
+      console.log("[GameBridge] Quit request (Flutter channel inactive)");
+    }
+  }
+
+  /**
+   * Updates the game high score based on Flutter initialization.
+   */
+  static setHighScore(value) {
+    if (!this.game) return;
+    const val = parseInt(value);
+    if (isNaN(val) || val < 0) return;
+
+    this.game.highScore = val;
+    localStorage.setItem('icon_match_highscore', val);
+    if (this.game.updateHighScoreUI) this.game.updateHighScoreUI();
+    console.log(`[GameBridge] High score synced: ${val}`);
+  }
+
+  /**
+   * Retrieves summary object of current state.
+   */
+  static getGameStatus() {
+    if (!this.game) return null;
+    return this.game.getGameStatus();
+  }
+
+  /**
+   * Updates the score on the current active game.
+   */
+  static setGameScore(value) {
+    if (!this.game) return;
+    const val = parseInt(value);
+    if (isNaN(val) || val < 0) return;
+
+    this.game.score = val;
+    if (this.game.updateScoreUI) {
+      this.game.updateScoreUI(val);
+    }
+    console.log(`[GameBridge] Current score set to: ${val}`);
+  }
+
+  /**
+   * Updates the health on the current active game.
+   */
+  static setGameHealth(value) {
+    if (!this.game) return;
+    const val = parseInt(value);
+    if (isNaN(val) || val < 0 || val > 3) return;
+
+    this.game.health = val;
+    if (this.game.updateHealthUI) {
+      this.game.updateHealthUI(val);
+    }
+    console.log(`[GameBridge] Health set to: ${val}`);
+
+    if (val === 0 && typeof this.game.endGame === 'function') {
+      this.game.endGame();
+    }
+  }
+}

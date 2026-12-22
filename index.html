@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umerma — Senior-first UI</title>
+  <meta name="description" content="Umerma app UI rebuilt for older adults: bigger type, clearer contrast, generous touch targets.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="app.css?v=20261222b">
+</head>
+<body>
+
+<!-- ============================================================
+     SVG icon sprite
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.2 10v9.5h13.6V10"/><path d="M10 19.5V14h4v5.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4l.5 4a2.3 2.3 0 0 1-4.2 1.6L16 15H8l-1.3 1.6A2.3 2.3 0 0 1 2.5 15L3 11a4 4 0 0 1 4-4z"/><path d="M6 10.5h4M8 8.5v4"/><circle cx="15.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="12.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M18.5 7H20M4 17h1.5M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18"/><path d="M16 15h2.5"/><path d="M6.5 6V5a1.5 1.5 0 0 1 1.8-1.5l8.4 1.7"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h3v3h-3zM20.5 14v.01M20.5 20.5v.01M14 20.5v.01M17.2 20.5h.01M20.5 17.2h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.6c0 4.4-2.9 7.8-7 9.6-4.1-1.8-7-5.2-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.3 1-1.3 2.2"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5.5-7z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M14 8l4 4-4 4M18 12H9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.8 7a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M3.5 18L8.3 6.5 13 18M5.2 14.2h6.2"/><path d="M14.8 18l3.4-8 3.4 8M16 15.4h4.4"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5.5 9v9M9.7 9v9M14.3 9v9M18.5 9v9M3 20h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4L3.5 10.5l6.5 2.5 2.5 6.5z"/><path d="M10 13l4.5-4.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2.5-1.5L13 21l-1-1.5L11 21l-2.5-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><circle cx="4.6" cy="6.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7.2 6.4a8 8 0 1 0 9.6 0"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9.2L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.8 5.9A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.4 4.1"/><path d="M6.3 7.7A16.8 16.8 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.6-.3 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow-in" viewBox="0 0 24 24"><path d="M17 7L7 17"/><path d="M7 9v8h8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5.5 13.5H11L10 21.5L18.5 10H12.5z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-4 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12.5 12.5 0 0 1 17 0"/><path d="M6.8 13a7.6 7.6 0 0 1 10.4 0"/><path d="M10 16.5a2.9 2.9 0 0 1 4 0"/><circle cx="12" cy="19.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2.1H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+</svg>
+
+<div class="stage">
+
+  <!-- Reviewer rail (wide screens only) -->
+  <aside class="review-rail" aria-label="Screen index">
+    <div class="rail-kicker">Design review</div>
+    <h2>Umerma, rebuilt for older eyes and hands</h2>
+    <p class="rail-note">Tap through the phone like the real app. Every screen, target and word is live.</p>
+    <div class="rail-label">Screens</div>
+    <nav class="rail-list" id="railScreens"></nav>
+    <div class="rail-label">Original mini-games</div>
+    <nav class="rail-list" id="railGames"></nav>
+  </aside>
+
+  <!-- Phone -->
+  <div class="phone is-splash" id="phone" data-contrast="normal" data-size="normal">
+    <div class="phone-screen">
+
+      <div class="statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="sb-right">
+          <span class="sb-bars"><i></i><i></i><i></i><i></i></span>
+          <span class="sb-batt"></span>
+        </span>
+      </div>
+
+      <div class="screens" id="screens">
+
+        <!-- ============================ 1. SPLASH ============================ -->
+        <section class="screen screen-splash" id="screen-splash" data-tabbar="off">
+          <div class="scroll">
+            <div class="splash">
+              <img class="mark" src="assets/umerma-wordmark.png" alt="Umerma — two hands holding a leaf">
+              <div class="splash-name">Umerma</div>
+              <p class="tagline">Learn your phone safely.</p>
+              <p class="sub">One calm step at a time. Practice money, calls and messages — with nothing to lose.</p>
+              <div class="spacer"></div>
+              <button class="btn btn-success btn-block" data-go="login">Get started</button>
+              <p class="foot">Free for everyone &middot; Made in Nepal</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 2. LOGIN ============================ -->
+        <section class="screen" id="screen-login" data-tabbar="off">
+          <div class="scroll">
+            <div class="content">
+              <div class="login-head">
+                <img src="assets/logo.png" alt="">
+                <div>
+                  <h1 class="h2">Welcome to Umerma</h1>
+                  <p class="small">Learn your phone safely, one step at a time.</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="phoneInput">Mobile number</label>
+                <div class="phone-input">
+                  <span class="prefix">+977</span>
+                  <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" value="9812345678" aria-describedby="phoneError">
+                </div>
+                <p class="field-error" id="phoneError" role="alert">Please enter your 10-digit mobile number.</p>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="loginContinue">Continue</button>
+
+              <div class="or-row">or</div>
+
+              <button class="google-btn" id="googleBtn">
+                <img src="assets/google_logo.png" alt="">
+                Continue with Google
+              </button>
+
+              <div class="card" style="padding: 4px 16px;">
+                <div style="display:flex; align-items:center; gap:14px; min-height:64px;">
+                  <div class="s-main" style="flex:1;">
+                    <div class="h3" style="font-size: calc(18px * var(--ts));">I am an administrator</div>
+                    <div class="small" style="margin-top:2px;">Use the admin sign-in for this demo.</div>
+                  </div>
+                  <button class="switch" id="adminSwitch" role="switch" aria-checked="false" aria-label="Administrator sign-in"></button>
+                </div>
+              </div>
+
+              <p class="small" style="text-align:center;">We will send a 6-digit code by SMS.</p>
+              <p class="small" style="text-align:center;">Trouble signing in? <a href="mailto:info@umerma.org" style="color: var(--plum); font-weight:700;">info@umerma.org</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 3. HOME ============================ -->
+        <section class="screen" id="screen-home" data-tabbar="on" data-tab="home" data-rail="Home">
+          <div class="scroll">
+            <div class="topbar">
+              <div class="brand">
+                <img src="assets/logo.png" alt="Umerma">
+                <span>Umerma</span>
+              </div>
+              <button class="icon-btn filled" aria-label="Help" data-toast="Need help? Email info@umerma.org and we will guide you.">
+                <svg class="ic"><use href="#i-help"/></svg>
+              </button>
+            </div>
+
+            <div class="content">
+              <div class="hello">
+                <p class="eyebrow">Monday, 21 December</p>
+                <h1 class="display">Namaste, Sita</h1>
+                <p class="lead">What would you like to practise today?</p>
+              </div>
+
+              <div class="wallet-card">
+                <div class="wc-top">
+                  <span class="wc-label">Practice wallet</span>
+                  <span class="chip chip-solid">Practice money</span>
+                </div>
+                <div class="amount" id="homeWalletBalance">NPR 5,000</div>
+                <p class="wc-sub">Safe to spend. No real money is used.</p>
+                <button class="btn btn-cream" data-go="wallet">
+                  Open wallet
+                  <svg class="ic"><use href="#i-chev"/></svg>
+                </button>
+              </div>
+
+              <div class="section-head">
+                <h2 class="h2">Learn and practise</h2>
+              </div>
+
+              <div class="tile-grid">
+                <button class="tile" data-go="qr">
+                  <span class="tile-ic tint-blue"><svg class="ic"><use href="#i-qr"/></svg></span>
+                  <span class="tile-title">QR Payments</span>
+                  <span class="tile-sub">Scan and pay safely</span>
+                </button>
+                <button class="tile" data-go="calls">
+                  <span class="tile-ic tint-leaf"><svg class="ic"><use href="#i-phone"/></svg></span>
+                  <span class="tile-title">Phone Calls</span>
+                  <span class="tile-sub">Dial and answer</span>
+                </button>
+                <button class="tile" data-go="lessons">
+                  <span class="tile-ic tint-plum"><svg class="ic"><use href="#i-book"/></svg></span>
+                  <span class="tile-title">Lessons</span>
+                  <span class="tile-sub">Step-by-step guides</span>
+                </button>
+                <button class="tile" data-go="games">
+                  <span class="tile-ic tint-gold"><svg class="ic"><use href="#i-gamepad"/></svg></span>
+                  <span class="tile-title">Games</span>
+                  <span class="tile-sub">5 fun skill games</span>
+                </button>
+              </div>
+
+              <div class="note note-gold">
+                <svg class="ic"><use href="#i-shield"/></svg>
+                <div><strong>Stay safe:</strong> Never share your PIN or OTP with anyone. Umerma will never ask for it.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 4. DIGITAL WALLET ============================ -->
+        <section class="screen" id="screen-wallet" data-tabbar="off" data-rail="Digital Wallet">
+          <div class="topbar wallet-bar">
+            <button class="icon-btn" data-back aria-label="Go back"><svg class="ic"><use href="#i-back"/></svg></button>
+            <span class="wh-avatar" aria-hidden="true">S</span>
+            <div class="wh-id">
+              <h1 class="wh-name">Hi, Sita</h1>
+              <div class="wh-sub">Practice wallet</div>
+            </div>
+            <button class="icon-btn" aria-label="About the wallet" data-toast="This practice wallet works like a real wallet, but uses pretend money only."><svg class="ic"><use href="#i-help"/></svg></button>
+            <button class="icon-btn" aria-label="Notifications" data-toast="No new notifications."><svg class="ic"><use href="#i-bell"/></svg></button>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <div class="wallet-top">
+                <div class="wb-card">
+                  <div class="wb-top">
+                    <div class="wb-bal">
+                      <span class="wb-ic" aria-hidden="true"><svg class="ic"><use href="#i-wallet"/></svg></span>
+                      <div class="wb-bal-main">
+                        <div class="amount" id="walletBalance" aria-live="polite">NPR 5,000</div>
+                        <div class="label">Practice balance</div>
+                      </div>
+                    </div>
+                    <button class="wh-eye" id="walletEye" type="button" aria-label="Hide balance" aria-pressed="false">
+                      <svg class="ic"><use href="#i-eye" id="walletEyeIcon"/></svg>
+                    </button>
+                    <div class="wb-only">
+                      <span class="wb-only-lbl">Practice only</span>
+                      <span class="wb-only-sub">No real bank</span>
+                    </div>
+                  </div>
+                  <div class="wh-actions" role="group" aria-label="Quick actions">
+                    <button type="button" class="wh-act" data-wallet-action="load">
+                      <span class="wh-act-ic tint-leaf"><svg class="ic"><use href="#i-plus"/></svg></span>
+                      Load money
+                    </button>
+                    <button type="button" class="wh-act" data-wallet-action="send">
+                      <span class="wh-act-ic tint-blue"><svg class="ic"><use href="#i-send"/></svg></span>
+                      Send money
+                    </button>
+                    <button type="button" class="wh-act" data-wallet-action="bank">
+                      <span class="wh-act-ic tint-plum"><svg class="ic"><use href="#i-bank"/></svg></span>
+                      Bank transfer
+                    </button>
+                    <button type="button" class="wh-act" data-wallet-action="receive">
+                      <span class="wh-act-ic tint-gold"><svg class="ic"><use href="#i-arrow-in"/></svg></span>
+                      Receive
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="note note-gold note-slim">
+                <svg class="ic"><use href="#i-shield"/></svg>
+                <div><strong>Practice money.</strong> Nothing here touches your real bank.</div>
+              </div>
+
+              <div class="scan-row">
+                <button type="button" class="scan-btn" id="walletScanBtn" data-wallet-action="scan">
+                  <span class="scan-ic" aria-hidden="true"><svg class="ic"><use href="#i-qr"/></svg></span>
+                  <span class="scan-txt"><strong>Scan QR to pay</strong><span>Point at a shop code</span></span>
+                </button>
+                <button type="button" class="scan-myqr" id="walletMyQrBtn" data-wallet-action="receive">
+                  <svg class="ic"><use href="#i-qr"/></svg>
+                  <span>My QR</span>
+                </button>
+              </div>
+
+              <div class="section-head"><h2 class="h2">Services</h2></div>
+              <div class="svc-card">
+                <div class="svc-grid">
+                  <button type="button" class="svc-tile" data-wallet-action="topup">
+                    <span class="svc-ic tint-blue"><svg class="ic"><use href="#i-phone"/></svg></span>
+                    <span class="svc-name">Topup</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="bill" data-preset="0">
+                    <span class="svc-ic tint-gold"><svg class="ic"><use href="#i-bolt"/></svg></span>
+                    <span class="svc-name">Electricity</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="bill" data-preset="1">
+                    <span class="svc-ic tint-blue"><svg class="ic"><use href="#i-drop"/></svg></span>
+                    <span class="svc-name">Water</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="bill" data-preset="2">
+                    <span class="svc-ic tint-leaf"><svg class="ic"><use href="#i-wifi"/></svg></span>
+                    <span class="svc-name">Internet</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="bank">
+                    <span class="svc-ic tint-plum"><svg class="ic"><use href="#i-bank"/></svg></span>
+                    <span class="svc-name">Bank transfer</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="statement">
+                    <span class="svc-ic tint-gold"><svg class="ic"><use href="#i-list"/></svg></span>
+                    <span class="svc-name">Statement</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="send">
+                    <span class="svc-ic tint-leaf"><svg class="ic"><use href="#i-send"/></svg></span>
+                    <span class="svc-name">Send money</span>
+                  </button>
+                  <button type="button" class="svc-tile" data-wallet-action="receive">
+                    <span class="svc-ic tint-plum"><svg class="ic"><use href="#i-qr"/></svg></span>
+                    <span class="svc-name">Receive money</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="section-head">
+                <h2 class="h2">Recent transactions</h2>
+                <button class="link" type="button" data-wallet-action="statement">See all</button>
+              </div>
+              <div class="card txn-list" id="walletTxnList" aria-live="polite"></div>
+
+              <div class="section-head">
+                <h2 class="h2">Practice tasks</h2>
+                <span class="chip chip-leaf" id="walletTaskProgress">1 of 4 done</span>
+              </div>
+              <div class="card list-card" id="walletTasks">
+                <button class="row-btn done" data-task data-task-id="register">
+                  <span class="state"><svg class="ic"><use href="#i-check"/></svg></span>
+                  <span class="row-main">Register your account<span class="row-sub">Name and mobile number saved</span></span>
+                </button>
+                <button class="row-btn" data-task data-task-id="kyc">
+                  <span class="state"><svg class="ic"><use href="#i-check"/></svg></span>
+                  <span class="row-main">Complete KYC<span class="row-sub">1 of 3 steps finished</span></span>
+                </button>
+                <button class="row-btn" data-task data-task-id="bank">
+                  <span class="state"><svg class="ic"><use href="#i-check"/></svg></span>
+                  <span class="row-main">Link a bank account<span class="row-sub">Learn how a bank account is linked</span></span>
+                </button>
+                <button class="row-btn" data-task data-task-id="pin">
+                  <span class="state"><svg class="ic"><use href="#i-check"/></svg></span>
+                  <span class="row-main">Set a 4-digit PIN<span class="row-sub">Keep your PIN secret</span></span>
+                </button>
+              </div>
+              <p class="small" style="text-align:center;">Tap a task to mark it as done in this demo.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 5. QR PAYMENTS ============================ -->
+        <section class="screen" id="screen-qr" data-tabbar="off" data-rail="QR Payments">
+          <div class="topbar">
+            <button class="icon-btn" data-back aria-label="Go back"><svg class="ic"><use href="#i-back"/></svg></button>
+            <h1 class="title">QR Payments</h1>
+            <button class="icon-btn" aria-label="About QR payments" data-toast="You can scan a code or show your own code to get paid."><svg class="ic"><use href="#i-help"/></svg></button>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <div class="segmented" role="tablist" aria-label="QR mode">
+                <button role="tab" id="qrTabScan" aria-selected="true" data-qr-tab="scan">Scan code</button>
+                <button role="tab" id="qrTabMine" aria-selected="false" data-qr-tab="mine">My code</button>
+              </div>
+
+              <div id="qrScan">
+                <div class="viewfinder">
+                  <div class="vf-frame">
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                    <svg class="ic"><use href="#i-qr"/></svg>
+                  </div>
+                  <p class="vf-text">Point your camera at a QR code</p>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="cameraBtn" style="margin-top:14px;">
+                  <svg class="ic"><use href="#i-camera"/></svg>
+                  Turn on camera
+                </button>
+                <p class="small" style="text-align:center; margin-top:10px;">Practice scanner. No real payment is made.</p>
+
+                <div id="scanResult" hidden style="margin-top:16px;">
+                  <div class="payee-card" id="payeeCard">
+                    <div class="payee-head">
+                      <span class="payee-avatar tint-blue" id="payeeAvatar">SG</span>
+                      <div class="row-main">
+                        <div class="name" id="payeeName">Sita General Store</div>
+                        <div class="sub">Scanned QR code</div>
+                      </div>
+                    </div>
+                    <div class="payee-amount">
+                      <span class="lbl">You pay</span>
+                      <span class="val" id="payeeAmount">NPR 250</span>
+                    </div>
+                    <div class="btn-row">
+                      <button class="btn btn-outline" id="cancelPay">Cancel</button>
+                      <button class="btn btn-success" id="confirmPay">Pay</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="qrMine" hidden>
+                <div class="qr-card">
+                  <img src="assets/umerma-qr.jpeg" alt="Umerma Foundation E-Wallet QR code and account 97XXXXXX062">
+                </div>
+                <div class="note note-leaf" style="margin-top:14px;">
+                  <svg class="ic"><use href="#i-check-circle"/></svg>
+                  <div><strong>Show this code to receive money.</strong> The sender scans it and enters the amount.</div>
+                </div>
+              </div>
+
+              <h2 class="h2" style="margin-top:4px;">Recent payees</h2>
+              <div class="card list-card">
+                <button class="row-btn" data-payee="Sita General Store|SG|NPR 250|tint-blue">
+                  <span class="payee-avatar tint-blue" style="width:44px;height:44px;border-radius:14px;font-size:17px;">SG</span>
+                  <span class="row-main">Sita General Store<span class="row-sub">Paid NPR 250 &middot; yesterday</span></span>
+                  <svg class="ic chev"><use href="#i-chev"/></svg>
+                </button>
+                <button class="row-btn" data-payee="Ram Bahadur|RB|NPR 500|tint-leaf">
+                  <span class="payee-avatar tint-leaf" style="width:44px;height:44px;border-radius:14px;font-size:17px;">RB</span>
+                  <span class="row-main">Ram Bahadur<span class="row-sub">Paid NPR 500 &middot; 2 days ago</span></span>
+                  <svg class="ic chev"><use href="#i-chev"/></svg>
+                </button>
+                <button class="row-btn" data-payee="Nepal Electricity|NE|NPR 1,200|tint-gold">
+                  <span class="payee-avatar tint-gold" style="width:44px;height:44px;border-radius:14px;font-size:17px;">NE</span>
+                  <span class="row-main">Nepal Electricity<span class="row-sub">Paid NPR 1,200 &middot; last week</span></span>
+                  <svg class="ic chev"><use href="#i-chev"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 6. PHONE CALLS ============================ -->
+        <section class="screen" id="screen-calls" data-tabbar="off" data-rail="Phone Calls">
+          <div class="topbar">
+            <button class="icon-btn" data-back aria-label="Go back"><svg class="ic"><use href="#i-back"/></svg></button>
+            <h1 class="title">Phone Calls</h1>
+            <button class="icon-btn" aria-label="About phone calls" data-toast="Practice calls never leave your phone and never cost money."><svg class="ic"><use href="#i-help"/></svg></button>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <div class="note note-leaf">
+                <svg class="ic"><use href="#i-phone"/></svg>
+                <div><strong>Practice mode.</strong> No real call is made.</div>
+              </div>
+
+              <div class="number-display">
+                <span class="num placeholder" id="dialNumber">Enter a number</span>
+                <button class="icon-btn" id="dialBack" aria-label="Delete last digit"><svg class="ic"><use href="#i-delete"/></svg></button>
+              </div>
+
+              <div class="dialpad" id="dialpad">
+                <button class="key" data-key="1"><span class="d">1</span><span class="l"></span></button>
+                <button class="key" data-key="2"><span class="d">2</span><span class="l">ABC</span></button>
+                <button class="key" data-key="3"><span class="d">3</span><span class="l">DEF</span></button>
+                <button class="key" data-key="4"><span class="d">4</span><span class="l">GHI</span></button>
+                <button class="key" data-key="5"><span class="d">5</span><span class="l">JKL</span></button>
+                <button class="key" data-key="6"><span class="d">6</span><span class="l">MNO</span></button>
+                <button class="key" data-key="7"><span class="d">7</span><span class="l">PQRS</span></button>
+                <button class="key" data-key="8"><span class="d">8</span><span class="l">TUV</span></button>
+                <button class="key" data-key="9"><span class="d">9</span><span class="l">WXYZ</span></button>
+                <button class="key" data-key="*"><span class="d">*</span><span class="l"></span></button>
+                <button class="key" data-key="0"><span class="d">0</span><span class="l">+</span></button>
+                <button class="key" data-key="#"><span class="d">#</span><span class="l"></span></button>
+              </div>
+
+              <button class="btn btn-success btn-block" id="callBtn">
+                <svg class="ic"><use href="#i-phone"/></svg>
+                Call
+              </button>
+
+              <h2 class="h2">Recent calls</h2>
+              <div class="card list-card">
+                <div class="call-item">
+                  <span class="avatar tint-plum">SD</span>
+                  <div class="row-main">
+                    <div class="name">Sita Didi</div>
+                    <div class="meta">+977 9800000001 &middot; 2 min ago</div>
+                  </div>
+                  <button class="icon-btn" data-fill="9800000001" aria-label="Call Sita Didi"><svg class="ic"><use href="#i-phone"/></svg></button>
+                </div>
+                <div class="call-item">
+                  <span class="avatar tint-leaf">RB</span>
+                  <div class="row-main">
+                    <div class="name">Ram Bahadur</div>
+                    <div class="meta">+977 9800000002 &middot; Yesterday</div>
+                  </div>
+                  <button class="icon-btn" data-fill="9800000002" aria-label="Call Ram Bahadur"><svg class="ic"><use href="#i-phone"/></svg></button>
+                </div>
+                <div class="call-item">
+                  <span class="avatar tint-gold">?</span>
+                  <div class="row-main">
+                    <div class="name">Unknown number</div>
+                    <div class="meta">+977 9811111122 &middot; Yesterday</div>
+                  </div>
+                  <button class="icon-btn" data-fill="9811111122" aria-label="Call unknown number"><svg class="ic"><use href="#i-phone"/></svg></button>
+                </div>
+              </div>
+
+              <h2 class="h2">Try a USSD code</h2>
+              <div class="ussd-row">
+                <input id="ussdInput" type="text" inputmode="tel" placeholder="e.g. *123#" aria-label="USSD code">
+                <button class="btn btn-outline" id="ussdBtn">Try</button>
+              </div>
+              <p class="small">Example: *123# checks your practice balance.</p>
+
+              <h2 class="h2">Practise answering</h2>
+              <div class="answer-card" id="answerCard">
+                <div class="pre">
+                  <div class="who">
+                    <span class="avatar">SD</span>
+                    <div>
+                      <div class="name">Sita Didi is calling&hellip;</div>
+                      <div class="sub">Practice incoming call</div>
+                    </div>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn btn-danger-outline" id="declineBtn">
+                      <svg class="ic"><use href="#i-phone-off"/></svg>
+                      Decline
+                    </button>
+                    <button class="btn btn-success" id="answerBtn">
+                      <svg class="ic"><use href="#i-phone"/></svg>
+                      Answer
+                    </button>
+                  </div>
+                </div>
+                <div class="connected">
+                  <svg class="ic"><use href="#i-check-circle"/></svg>
+                  Connected &mdash; say &ldquo;Namaste&rdquo;
+                </div>
+                <div class="btn-row end-row">
+                  <button class="btn btn-outline btn-block" id="endCallBtn">End practice call</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 7. LESSONS ============================ -->
+        <section class="screen" id="screen-lessons" data-tabbar="on" data-tab="lessons" data-rail="Lessons">
+          <div class="topbar">
+            <h1 class="title">Lessons</h1>
+            <button class="icon-btn filled" aria-label="About lessons" data-toast="Lessons are short and practical. Take your time, and repeat any lesson."><svg class="ic"><use href="#i-help"/></svg></button>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <div class="card progress-card">
+                <div class="top">
+                  <span class="big">Your progress</span>
+                  <span class="pct" id="lessonPct">3 of 8 done</span>
+                </div>
+                <div class="bar"><i id="lessonBar" style="width:37.5%"></i></div>
+              </div>
+
+              <div class="search-field">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input id="lessonSearch" type="search" placeholder="Search lessons" aria-label="Search lessons">
+              </div>
+
+              <div class="chips-row" role="group" aria-label="Lesson categories">
+                <button class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-chip" data-filter="phone" aria-pressed="false">Phone basics</button>
+                <button class="filter-chip" data-filter="money" aria-pressed="false">Money</button>
+                <button class="filter-chip" data-filter="safety" aria-pressed="false">Safety</button>
+                <button class="filter-chip" data-filter="apps" aria-pressed="false">Apps</button>
+              </div>
+
+              <div class="lesson-list" id="lessonList"></div>
+              <p class="small" style="text-align:center;">8 lessons &middot; about 3&ndash;6 minutes each</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 7b. LESSON DETAIL ============================ -->
+        <section class="screen" id="screen-lesson" data-tabbar="off" data-rail="lessons-detail">
+          <div class="topbar">
+            <button class="icon-btn" data-go="lessons" aria-label="Back to lessons"><svg class="ic"><use href="#i-back"/></svg></button>
+            <h1 class="title" id="lessonDetailTitle">Lesson</h1>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="chip chip-plum" id="lessonDetailCat">Phone basics</span>
+                <span class="small" id="lessonDetailTime">4 steps &middot; about 5 minutes</span>
+              </div>
+              <div class="note note-plum">
+                <svg class="ic"><use href="#i-info"/></svg>
+                <div id="lessonDetailIntro">Read each step, then try it on your phone.</div>
+              </div>
+              <div class="lesson-list" id="lessonSteps"></div>
+              <button class="btn btn-primary btn-block" id="lessonNextBtn">I have done this &mdash; next</button>
+              <button class="btn btn-outline btn-block" data-go="lessons">Back to all lessons</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 8. GAMES ============================ -->
+        <section class="screen" id="screen-games" data-tabbar="on" data-tab="games" data-rail="Games">
+          <div class="topbar">
+            <h1 class="title">Games</h1>
+            <button class="icon-btn filled" aria-label="About games" data-toast="These are the original Umerma mini-games. They work without internet."><svg class="ic"><use href="#i-help"/></svg></button>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <p class="lead">Short, playful games to practise tapping, swiping and quick thinking.</p>
+              <div class="lesson-list" id="gameList"></div>
+              <div class="note note-leaf">
+                <svg class="ic"><use href="#i-check-circle"/></svg>
+                <div><strong>Take breaks.</strong> Play for a few minutes at a time. There is no score to beat.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 9. SETTINGS ============================ -->
+        <section class="screen" id="screen-settings" data-tabbar="on" data-tab="settings" data-rail="Settings">
+          <div class="topbar">
+            <h1 class="title">Settings</h1>
+          </div>
+          <div class="scroll">
+            <div class="content">
+              <div class="group-title">Reading and display</div>
+              <div class="card group">
+                <div style="padding: 14px 16px 0;">
+                  <div class="s-label" style="font-size: calc(19px * var(--ts)); font-weight:700;">Text size</div>
+                  <div class="s-sub" style="font-size: calc(14px * var(--ts)); color: var(--ink-2); margin-top:3px;">Make all writing bigger</div>
+                </div>
+                <div class="text-size-control" role="group" aria-label="Text size">
+                  <button class="ts-opt" data-size-opt="normal" aria-pressed="true"><span class="sample">Aa</span><span class="cap">Standard</span></button>
+                  <button class="ts-opt" data-size-opt="large" aria-pressed="false"><span class="sample">Aa</span><span class="cap">Large</span></button>
+                  <button class="ts-opt" data-size-opt="xlarge" aria-pressed="false"><span class="sample">Aa</span><span class="cap">Extra large</span></button>
+                </div>
+                <div class="set-row">
+                  <span class="s-ic tint-plum"><svg class="ic"><use href="#i-contrast"/></svg></span>
+                  <div class="s-main">
+                    <div class="s-label">High contrast</div>
+                    <div class="s-sub">Stronger colours and black outlines</div>
+                  </div>
+                  <button class="switch" id="contrastSwitch" role="switch" aria-checked="false" aria-label="High contrast"></button>
+                </div>
+              </div>
+
+              <div class="group-title">Preferences</div>
+              <div class="card group">
+                <button class="set-row" id="languageRow">
+                  <span class="s-ic tint-blue"><svg class="ic"><use href="#i-globe"/></svg></span>
+                  <div class="s-main">
+                    <div class="s-label">Language</div>
+                    <div class="s-sub">Language of the app</div>
+                  </div>
+                  <span class="s-value">English</span>
+                  <svg class="ic chev"><use href="#i-chev"/></svg>
+                </button>
+                <div class="set-row">
+                  <span class="s-ic tint-leaf"><svg class="ic"><use href="#i-volume"/></svg></span>
+                  <div class="s-main">
+                    <div class="s-label">Sound effects</div>
+                    <div class="s-sub">Clicks and game sounds</div>
+                  </div>
+                  <button class="switch" id="soundSwitch" role="switch" aria-checked="true" aria-label="Sound effects"></button>
+                </div>
+              </div>
+
+              <div class="group-title">Help and support</div>
+              <div class="card group">
+                <a class="set-row" href="mailto:info@umerma.org" style="text-decoration:none; color:inherit;">
+                  <span class="s-ic tint-gold"><svg class="ic"><use href="#i-mail"/></svg></span>
+                  <div class="s-main">
+                    <div class="s-label">Email us</div>
+                    <div class="s-sub">info@umerma.org</div>
+                  </div>
+                  <svg class="ic chev"><use href="#i-chev"/></svg>
+                </a>
+                <button class="set-row" data-go="lesson" data-lesson="home">
+                  <span class="s-ic tint-plum"><svg class="ic"><use href="#i-book"/></svg></span>
+                  <div class="s-main">
+                    <div class="s-label">How to use Umerma</div>
+                    <div class="s-sub">Open the first lesson</div>
+                  </div>
+                  <svg class="ic chev"><use href="#i-chev"/></svg>
+                </button>
+              </div>
+
+              <div class="group-title">About</div>
+              <div class="card group">
+                <div class="set-row">
+                  <span class="s-ic tint-plum"><svg class="ic"><use href="#i-info"/></svg></span>
+                  <div class="s-main">
+                    <div class="s-label">Umerma</div>
+                    <div class="s-sub">Version 1.0.0 &middot; Umerma Foundation</div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-danger-outline btn-block" data-go="login" id="signOutBtn">
+                <svg class="ic"><use href="#i-logout"/></svg>
+                Sign out
+              </button>
+              <p class="small" style="text-align:center;">Made with care for older adults in Nepal.</p>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /screens -->
+
+      <!-- Tab bar -->
+      <nav class="tabbar hidden" id="tabbar" aria-label="Main navigation">
+        <button class="tab" data-tab-go="home" aria-current="page">
+          <svg class="ic"><use href="#i-home"/></svg>
+          Home
+        </button>
+        <button class="tab" data-tab-go="lessons">
+          <svg class="ic"><use href="#i-book"/></svg>
+          Lessons
+        </button>
+        <button class="tab" data-tab-go="games">
+          <svg class="ic"><use href="#i-gamepad"/></svg>
+          Games
+        </button>
+        <button class="tab" data-tab-go="settings">
+          <svg class="ic"><use href="#i-settings"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Game overlay -->
+      <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+        <div class="game-bar">
+          <button class="icon-btn" id="gameBack" aria-label="Close game"><svg class="ic"><use href="#i-back"/></svg></button>
+          <span class="game-bar-art" id="gameBarArt" aria-hidden="true"></span>
+          <span class="title" id="gameTitle">Game</span>
+        </div>
+        <iframe id="gameFrame" title="Umerma mini-game" src="about:blank" allow="autoplay"></iframe>
+      </div>
+
+      <!-- Wallet bottom sheet -->
+      <div class="sheet-layer" id="sheetLayer" hidden>
+        <div class="sheet-backdrop" data-sheet-close></div>
+        <div class="sheet" id="walletSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+          <span class="sheet-grip" aria-hidden="true"></span>
+          <div class="sheet-head">
+            <h2 class="sheet-title" id="sheetTitle"></h2>
+            <button class="icon-btn sheet-close" type="button" data-sheet-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="sheet-body" id="sheetBody"></div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    </div><!-- /phone-screen -->
+  </div><!-- /phone -->
+</div><!-- /stage -->
+
+<script src="app.js?v=20261222b"></script>
+</body>
+</html>

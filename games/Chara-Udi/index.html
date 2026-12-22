@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Chara Udi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../_shared/umerma-game.css">
+  <!-- Bird favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐤</text></svg>">
+</head>
+
+<body data-game="chara-udi">
+  <div class="game-wrapper">
+    <div class="game-frame">
+      <!-- HUD (Heads Up Display) -->
+      <div id="hud" class="hud-container hidden">
+        <div class="hud-left">
+          <div class="health-display" id="healthDisplay" aria-label="Health Status" data-i18n-aria="healthStatus">
+            <span class="heart active" data-index="0">❤️</span>
+            <span class="heart active" data-index="1">❤️</span>
+            <span class="heart active" data-index="2">❤️</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="score-box">
+            <div class="score-label" data-i18n="score">Score</div>
+            <div id="currentScore" class="score-value">0</div>
+          </div>
+          <button id="muteBtn" class="mute-button" aria-label="Toggle Sound" data-i18n-aria="toggleSound">
+            <span class="icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Canvas -->
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Interactive Swipe Tutorial Overlay -->
+      <div id="swipeTutorial" class="swipe-tutorial hidden">
+        <div class="tutorial-card">
+          <span class="hand-icon swipe-anim">👆</span>
+          <div class="tutorial-text" data-i18n="tutorial">Slide up or down to catch worms</div>
+        </div>
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div id="startScreen" class="overlay">
+        <div class="overlay-content">
+          <div class="um-logo" aria-hidden="true">
+            <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="90" height="90" rx="26" fill="#E6EFF7" stroke="#C4D8EA" stroke-width="3"/>
+              <path d="M24 47 L9 38 L15 50 L9 61 Z" fill="#1F5B23"/>
+              <ellipse cx="39" cy="50" rx="19" ry="16" fill="#2E7D32"/>
+              <path d="M28 47 Q38 34 51 45 Q40 56 28 47 Z" fill="#1F5B23"/>
+              <ellipse cx="42" cy="57" rx="11" ry="7" fill="#5FB03F"/>
+              <circle cx="55" cy="39" r="12" fill="#2E7D32"/>
+              <circle cx="60" cy="36" r="4.4" fill="#FFFFFF"/>
+              <circle cx="61.4" cy="36.4" r="2.2" fill="#24151C"/>
+              <path d="M66 35.5 L81 39.5 L66 43.5 Z" fill="#F2B33D"/>
+              <path d="M66 40 L75 40.8" stroke="#B97B14" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M68 53 C73 48 79 51 76 57 C73 62 79 65 83 62" fill="none" stroke="#9C2B4E" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h1 class="game-title" data-i18n="title">Chara Udi</h1>
+          
+          <!-- Structured How to Play Section -->
+          <div class="how-to-play-box">
+            <div class="how-to-play-header" data-i18n="howToPlay">How to play</div>
+            <div class="instruction-grid">
+              <div class="instruction-item">
+                <span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 8l5-4 5 4M7 16l5 4 5-4"/></svg></span>
+                <div class="item-text"><strong data-i18n="howTo1Lead">Slide</strong><span data-i18n="howTo1Rest"> up or down to fly</span></div>
+              </div>
+              <div class="instruction-item">
+                <span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15c2.5 0 3-6 5.5-6s2.5 6 5 6 2-5 5.5-5"/><circle cx="19" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+                <div class="item-text"><strong data-i18n="howTo2Lead">Catch worms</strong><span data-i18n="howTo2Rest"> to score</span></div>
+              </div>
+              <div class="instruction-item">
+                <span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17h10a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6-1.4A4 4 0 0 0 7 17z"/></svg></span>
+                <div class="item-text"><strong data-i18n="howTo3Lead">Avoid clouds</strong><span data-i18n="howTo3Rest">, they cost a heart</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-buttons-container" style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+            <button id="startLeftBtn" class="btn btn-start" data-i18n="playLeft">Play left-handed</button>
+            <button id="startRightBtn" class="btn btn-start" data-i18n="playRight">Play right-handed</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="gameOverScreen" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 class="game-over-title" data-i18n="flightEnded">Flight Ended!</h2>
+          <p class="final-score-text" data-i18n="wormsCaught">Worms caught:</p>
+          <div id="finalScore" class="final-score-value">0</div>
+          <div class="final-highscore-container">
+            <span data-i18n="bestScore">Best Score:</span> <span id="finalHighScore">0</span>
+          </div>
+          <div class="button-group">
+            <button id="retryBtn" class="btn btn-retry" data-i18n="playAgain">Play Again</button>
+            <button id="quitBtn" class="btn btn-quit" data-i18n="quit">Quit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game-bridge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const canvas = document.getElementById('logoCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let animId;
+      let wingAngle = 0;
+      let wormPulse = 0;
+
+      function drawLogoScene(time) {
+        const startScreen = document.getElementById('startScreen');
+        if (!startScreen || startScreen.classList.contains('hidden')) {
+          cancelAnimationFrame(animId);
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        wingAngle += 0.035;
+        wormPulse += 0.04;
+
+        // ── Worm (right side, 5 pink segments) ──────────────────────────
+        ctx.save();
+        ctx.translate(112, 62);
+        const wc = { base: '#fb7185', highlight: '#fda4af', shadow: '#e11d48' };
+        for (let j = 0; j < 5; j++) {
+          const sx = (j - 2) * 8;
+          const sy = Math.sin(wormPulse * 2.2 + j * 0.85) * 4.5;
+          ctx.fillStyle = wc.base;
+          ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = wc.highlight;
+          ctx.beginPath(); ctx.arc(sx - 2, sy - 2, 2.8, 0, Math.PI * 2); ctx.fill();
+          if (j === 0) {
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.arc(sx - 2, sy - 2, 1.5, 0, Math.PI * 2);
+            ctx.arc(sx - 2, sy + 2, 1.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // ── Bird ─────────────────────────────────────────────────────────
+        ctx.save();
+        ctx.translate(52, 50);
+        const r = 24;
+
+        // Tail feathers
+        ctx.fillStyle = '#ea580c';
+        ctx.save(); ctx.translate(-r + 2, -r * 0.25); ctx.rotate(-Math.PI / 6 + Math.sin(wingAngle) * 0.1);
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.45, r * 0.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(-r + 2, r * 0.25); ctx.rotate(Math.PI / 6 - Math.sin(wingAngle) * 0.1);
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.45, r * 0.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+        // Body
+        const bodyGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.35, r * 0.2, 0, 0, r);
+        bodyGrad.addColorStop(0, '#fffbeb'); bodyGrad.addColorStop(0.3, '#fef08a');
+        bodyGrad.addColorStop(0.85, '#facc15'); bodyGrad.addColorStop(1, '#ca8a04');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#a16207'; ctx.lineWidth = 2.2; ctx.stroke();
+
+        // Gloss
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath(); ctx.ellipse(-r * 0.35, -r * 0.35, r * 0.45, r * 0.25, -Math.PI / 4, 0, Math.PI * 2); ctx.fill();
+
+        // Cheek
+        ctx.fillStyle = 'rgba(244,63,94,0.4)';
+        ctx.beginPath(); ctx.arc(r * 0.35, r * 0.2, r * 0.25, 0, Math.PI * 2); ctx.fill();
+
+        // Beak
+        const beakGrad = ctx.createLinearGradient(r * 0.5, -r * 0.2, r * 1.15, r * 0.2);
+        beakGrad.addColorStop(0, '#f87171'); beakGrad.addColorStop(1, '#dc2626');
+        ctx.fillStyle = beakGrad;
+        ctx.beginPath(); ctx.moveTo(r * 0.65, -r * 0.1);
+        ctx.quadraticCurveTo(r * 1.0, -r * 0.15, r * 1.15, r * 0.1);
+        ctx.quadraticCurveTo(r * 0.85, r * 0.25, r * 0.65, r * 0.2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(r * 0.65, r * 0.15);
+        ctx.quadraticCurveTo(r * 0.9, r * 0.2, r * 0.95, r * 0.3);
+        ctx.quadraticCurveTo(r * 0.75, r * 0.4, r * 0.65, r * 0.3); ctx.closePath(); ctx.fill();
+
+        // Eye
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(r * 0.35, -r * 0.25, r * 0.32, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(r * 0.35 + 1.5, -r * 0.25, r * 0.24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(r * 0.35 - 1, -r * 0.25 - 2.5, r * 0.096, 0, Math.PI * 2); ctx.fill();
+
+        // Wing
+        const wy = Math.sin(wingAngle) * 5;
+        ctx.fillStyle = '#ea580c';
+        ctx.save(); ctx.translate(-r * 0.25 - 4, wy + 4); ctx.rotate(Math.PI / 3 + Math.sin(wingAngle) * 0.25);
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.45, r * 0.22, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(-r * 0.25, wy); ctx.rotate(Math.PI / 4 + Math.sin(wingAngle) * 0.2);
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.5, r * 0.24, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.fillStyle = '#f97316';
+        ctx.save(); ctx.translate(-r * 0.25 + 2, wy - 2); ctx.rotate(Math.PI / 6 + Math.sin(wingAngle) * 0.15);
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.52, r * 0.26, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+        ctx.restore();
+        animId = requestAnimationFrame(drawLogoScene);
+      }
+      animId = requestAnimationFrame(drawLogoScene);
+    });
+  </script>
+</body>
+
+</html>

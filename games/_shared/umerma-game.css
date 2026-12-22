@@ -1,0 +1,781 @@
+/* ============================================================
+   UMERMA — shared senior-first skin for the five mini-games
+   Loaded after each game's own style.css. It only restyles the
+   chrome (start / game-over / HUD / controls); gameplay canvases
+   and game logic are untouched.
+   ============================================================ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../../fonts/atkinson-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../../fonts/atkinson-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --u-paper: #FBF7F1;
+  --u-paper-deep: #F1E9DF;
+  --u-surface: #FFFFFF;
+  --u-ink: #24151C;
+  --u-ink-2: #5E4C55;
+  --u-line: #E7DDD2;
+  --u-line-strong: #D8CCBF;
+  --u-plum: #52142F;
+  --u-plum-deep: #3B0E22;
+  --u-plum-tint: #F4E8EE;
+  --u-leaf: #2E7D32;
+  --u-leaf-deep: #1F5B23;
+  --u-leaf-tint: #E6F2E4;
+  --u-gold: #9A5B08;
+  --u-gold-tint: #FBEFD9;
+  --u-blue: #1F5A8A;
+  --u-blue-tint: #E6EFF7;
+  --u-danger: #B3261E;
+  --u-danger-tint: #FBE9E7;
+  --u-shadow-card: 0 1px 2px rgba(36, 21, 28, .05), 0 10px 26px -16px rgba(36, 21, 28, .28);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+body[data-game] {
+  --font-main: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --text-dark: var(--u-ink);
+  --text-muted: var(--u-ink-2);
+  --game-bg: var(--u-paper);
+  --shadow-color: rgba(36, 21, 28, .16);
+  --hud-bg: rgba(251, 247, 241, .97);
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--u-paper);
+  color: var(--u-ink);
+  font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body[data-game] button,
+body[data-game] input { font-family: inherit; }
+
+/* Edge-to-edge: the app already supplies the phone frame. */
+body[data-game] .game-wrapper {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: block;
+}
+body[data-game] .game-frame {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--u-paper);
+}
+
+body[data-game] :focus-visible {
+  outline: 3px solid #0B57D0;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* ------------------------------------------------------------
+   Start / game-over overlays → warm paper + white card
+   ------------------------------------------------------------ */
+
+body[data-game] .overlay {
+  background-color: var(--u-paper) !important;
+  background-image: radial-gradient(circle at 1px 1px, rgba(82, 20, 47, .09) 1px, transparent 0) !important;
+  background-size: 20px 20px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 16px !important;
+  color: var(--u-ink);
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  align-items: center;
+}
+
+body[data-game] .overlay.hidden { pointer-events: none; }
+
+body[data-game] .overlay-content,
+body[data-game] .glass-card {
+  background: var(--u-surface);
+  border: 2px solid var(--u-line);
+  border-radius: 28px;
+  box-shadow: var(--u-shadow-card);
+  padding: 24px 20px;
+  width: 100%;
+  max-width: 336px;
+  margin: auto;
+  color: var(--u-ink);
+  text-align: center;
+}
+
+body[data-game] .overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-game] .game-title {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--u-ink);
+  margin: 0;
+}
+
+body[data-game] .game-instructions,
+body[data-game] .game-tagline,
+body[data-game] .game-subtitle {
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--u-ink-2);
+  margin: 0;
+  max-width: 30ch;
+}
+
+/* Game logo badge */
+body[data-game] .um-logo {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 2px;
+  flex: none;
+}
+body[data-game] .um-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(36, 21, 28, .14));
+  animation: um-logo-float 4s ease-in-out infinite alternate;
+}
+@keyframes um-logo-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+/* Legacy logo containers (if any remain) */
+body[data-game] .logo-container,
+body[data-game] .app-logo { margin: 0; gap: 0; }
+
+/* ------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------ */
+
+body[data-game] .btn,
+body[data-game] .primary-btn,
+body[data-game] .secondary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  min-height: 62px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: center;
+  box-shadow: none;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+body[data-game] .btn:active,
+body[data-game] .primary-btn:active,
+body[data-game] .secondary-btn:active { transform: scale(.975); }
+
+body[data-game] .btn-start,
+body[data-game] .btn-retry,
+body[data-game] .primary-btn {
+  background-color: var(--u-leaf) !important;
+  color: #FFFFFF !important;
+  border-color: var(--u-leaf) !important;
+  box-shadow: 0 10px 20px -12px rgba(31, 91, 35, .8);
+}
+body[data-game] .btn-start:hover,
+body[data-game] .btn-retry:hover,
+body[data-game] .primary-btn:hover { background-color: var(--u-leaf-deep) !important; transform: none; }
+
+body[data-game] .btn-quit,
+body[data-game] .secondary-btn {
+  background-color: var(--u-surface) !important;
+  color: var(--u-ink) !important;
+  border-color: var(--u-line-strong) !important;
+  box-shadow: none;
+}
+body[data-game] .btn-quit:hover,
+body[data-game] .secondary-btn:hover { background-color: var(--u-paper) !important; transform: none; }
+
+body[data-game] .pulse-anim { animation: none !important; }
+body[data-game] .btn-arrow {
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ------------------------------------------------------------
+   Start-screen instructions (shared patterns across games)
+   ------------------------------------------------------------ */
+
+body[data-game] .how-to-play-box,
+body[data-game] .instructions-box {
+  width: 100%;
+  background: var(--u-paper);
+  border: 1.5px solid var(--u-line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin: 0;
+  box-shadow: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body[data-game] .how-to-play-header {
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--u-ink-2);
+  margin: 0;
+}
+body[data-game] .instruction-grid { gap: 10px; }
+body[data-game] .instruction-item,
+body[data-game] .inst-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--u-ink);
+}
+body[data-game] .item-icon,
+body[data-game] .inst-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--u-plum-tint);
+  color: var(--u-plum);
+  font-size: 15px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+body[data-game] .item-icon svg,
+body[data-game] .inst-icon svg { width: 17px; height: 17px; display: block; }
+body[data-game] .item-text {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--u-ink);
+}
+body[data-game] .item-text strong { color: var(--u-ink); font-weight: 700; }
+
+/* ------------------------------------------------------------
+   HUD — hearts as crisp icons, calm paper bar
+   ------------------------------------------------------------ */
+
+body[data-game] .hud-container,
+body[data-game] .hud-header {
+  background: rgba(251, 247, 241, .97) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--u-line) !important;
+  box-shadow: none;
+  padding: 12px 14px;
+  min-height: 62px;
+  gap: 8px;
+}
+body[data-game] .hud-left, body[data-game] .hud-right { gap: 8px; }
+body[data-game] .health-display { gap: 4px; margin: 0; }
+
+body[data-game] .heart {
+  font-size: 0 !important;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  display: inline-block;
+  background-color: #B3261E;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.4l-1.45-1.32C5.4 14.24 2 11.16 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.66-3.4 6.74-8.55 11.58L12 20.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.4l-1.45-1.32C5.4 14.24 2 11.16 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.66-3.4 6.74-8.55 11.58L12 20.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .3s cubic-bezier(.175, .885, .32, 1.275), opacity .3s ease;
+}
+body[data-game] .heart.lost { transform: scale(.7); opacity: 0; }
+body[data-game] .heart.shake { animation: heartShake .4s ease; }
+
+body[data-game] .score-box,
+body[data-game] .score-pill {
+  background: var(--u-surface) !important;
+  border: 1.5px solid var(--u-line) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  gap: 8px !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: baseline;
+}
+body[data-game] .score-label {
+  font-size: 15px !important;
+  font-weight: 700;
+  color: var(--u-ink-2) !important;
+  line-height: 1;
+}
+body[data-game] .score-value,
+body[data-game] .score-num {
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  color: var(--u-ink) !important;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-game] .mute-button,
+body[data-game] .icon-btn {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px;
+  background: var(--u-surface) !important;
+  border: 1.5px solid var(--u-line) !important;
+  border-radius: 50%;
+  box-shadow: none !important;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+body[data-game] .mute-button:hover,
+body[data-game] .icon-btn:hover { background: var(--u-paper) !important; transform: none !important; }
+body[data-game] .mute-button:active,
+body[data-game] .icon-btn:active { transform: scale(.94) !important; }
+
+body[data-game] .mute-button .icon {
+  font-size: 0 !important;
+  width: 24px;
+  height: 24px;
+  display: block;
+  background-color: var(--u-ink);
+  filter: none !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l4 3.5v-11L7 10z'/%3E%3Cpath d='M15 9.5a3.5 3.5 0 0 1 0 5M17.8 7a7 7 0 0 1 0 10'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l4 3.5v-11L7 10z'/%3E%3Cpath d='M15 9.5a3.5 3.5 0 0 1 0 5M17.8 7a7 7 0 0 1 0 10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game] .mute-button.muted .icon,
+body[data-game] .mute-button.is-muted .icon {
+  background-color: var(--u-danger);
+  filter: none !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l4 3.5v-11L7 10z'/%3E%3Cpath d='M15.5 9.5l5 5M20.5 9.5l-5 5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l4 3.5v-11L7 10z'/%3E%3Cpath d='M15.5 9.5l5 5M20.5 9.5l-5 5'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------
+   Tutorial prompts
+   ------------------------------------------------------------ */
+
+body[data-game] .swipe-tutorial { top: 58% !important; }
+body[data-game] .tutorial-banner,
+body[data-game] .tutorial-card {
+  background: var(--u-ink) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: 14px 20px !important;
+  font-size: 18px !important;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 14px 30px -12px rgba(36, 21, 28, .55) !important;
+  max-width: 260px;
+}
+body[data-game] .tutorial-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+body[data-game] .hand-icon {
+  font-size: 0 !important;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background-color: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M7 10l5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M7 10l5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: um-swipe-up 1.6s ease-in-out infinite;
+}
+@keyframes um-swipe-up {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ------------------------------------------------------------
+   Game-over / results
+   ------------------------------------------------------------ */
+
+body[data-game] .game-over-title,
+body[data-game] .modal-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--u-plum);
+  margin: 0;
+}
+body[data-game] .final-score-text,
+body[data-game] .victory-sub {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--u-ink-2);
+  margin: 0;
+}
+body[data-game] .final-score-value {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--u-ink);
+  margin: 0;
+}
+body[data-game] .final-highscore-container,
+body[data-game] .high-score-display {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--u-gold);
+  background: var(--u-gold-tint);
+  border: 1.5px solid #F0D9B5;
+  padding: 9px 16px;
+  border-radius: 999px;
+  margin: 0;
+}
+body[data-game] .final-highscore-container #finalHighScore { color: var(--u-gold); font-weight: 700; }
+body[data-game] .button-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body[data-game] .btn-retry { margin: 0; }
+
+/* ------------------------------------------------------------
+   K ho tyo — matching board, modals, gallery
+   ------------------------------------------------------------ */
+
+body[data-game="k-ho-tyo"] .hud-header { padding: 10px 12px; }
+body[data-game="k-ho-tyo"] .title-icon { display: none; }
+body[data-game="k-ho-tyo"] .column-header-row { gap: 20px; padding: 2px 2px 10px; }
+body[data-game="k-ho-tyo"] .col-title {
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--u-ink-2);
+  font-weight: 700;
+}
+body[data-game="k-ho-tyo"] .matching-grid { gap: 20px; }
+body[data-game="k-ho-tyo"] .matching-column { gap: 8px; }
+body[data-game="k-ho-tyo"] .play-area { padding: 12px 14px 16px; }
+
+body[data-game="k-ho-tyo"] .icon-card,
+body[data-game="k-ho-tyo"] .word-slot {
+  min-height: 62px;
+  border-radius: 16px;
+  border: 2px solid var(--u-line);
+  background: var(--u-surface);
+  box-shadow: 0 1px 2px rgba(36, 21, 28, .05);
+  padding: 8px 10px;
+}
+body[data-game="k-ho-tyo"] .icon-card:hover,
+body[data-game="k-ho-tyo"] .word-slot:hover { transform: none; border-color: var(--u-line-strong); background: var(--u-surface); }
+body[data-game="k-ho-tyo"] .icon-card.selected {
+  border-color: var(--u-plum);
+  box-shadow: 0 0 0 3px rgba(82, 20, 47, .14);
+  transform: none;
+}
+body[data-game="k-ho-tyo"] .icon-card.matched,
+body[data-game="k-ho-tyo"] .word-slot.matched {
+  background: var(--u-leaf-tint);
+  border-color: var(--u-leaf);
+  color: var(--u-leaf-deep);
+  box-shadow: none;
+}
+body[data-game="k-ho-tyo"] .word-slot { border-style: dashed; background: var(--u-paper); }
+body[data-game="k-ho-tyo"] .word-slot.drag-over {
+  background: var(--u-plum-tint);
+  border: 2px solid var(--u-plum);
+  box-shadow: 0 0 0 3px rgba(82, 20, 47, .12);
+  transform: none;
+}
+body[data-game="k-ho-tyo"] .word-slot.error {
+  border: 2px solid var(--u-danger);
+  background: var(--u-danger-tint);
+  color: var(--u-danger);
+}
+body[data-game="k-ho-tyo"] .word-label { font-size: 17px; font-weight: 700; }
+body[data-game="k-ho-tyo"] .slot-status-icon {
+  font-size: 0 !important;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  opacity: 1;
+  display: inline-block;
+  background-color: #C48B9F;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game="k-ho-tyo"] .word-slot.matched .slot-status-icon {
+  background-color: var(--u-leaf-deep);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6-4-4 1.5-1.5 2.5 2.5 5.2-5.3 1.5 1.5-6.7 6.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6-4-4 1.5-1.5 2.5 2.5 5.2-5.3 1.5 1.5-6.7 6.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game="k-ho-tyo"] .icon-emoji svg { width: 40px; height: 40px; }
+body[data-game="k-ho-tyo"] .icon-drag-handle { font-size: 0; width: 18px; height: 18px; opacity: .45;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Ccircle cx='9' cy='6' r='1.6'/%3E%3Ccircle cx='15' cy='6' r='1.6'/%3E%3Ccircle cx='9' cy='12' r='1.6'/%3E%3Ccircle cx='15' cy='12' r='1.6'/%3E%3Ccircle cx='9' cy='18' r='1.6'/%3E%3Ccircle cx='15' cy='18' r='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Ccircle cx='9' cy='6' r='1.6'/%3E%3Ccircle cx='15' cy='6' r='1.6'/%3E%3Ccircle cx='9' cy='12' r='1.6'/%3E%3Ccircle cx='15' cy='12' r='1.6'/%3E%3Ccircle cx='9' cy='18' r='1.6'/%3E%3Ccircle cx='15' cy='18' r='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body[data-game="k-ho-tyo"] .glass-card.start-card { gap: 12px; padding: 22px 18px; }
+body[data-game="k-ho-tyo"] .modal-card { gap: 12px; display: flex; flex-direction: column; align-items: center; }
+body[data-game="k-ho-tyo"] .modal-stats {
+  width: 100%;
+  background: var(--u-paper);
+  border: 1.5px solid var(--u-line);
+  border-radius: 16px;
+  padding: 12px 8px;
+  margin: 0;
+  gap: 6px;
+}
+body[data-game="k-ho-tyo"] .stat-label { font-size: 13px; color: var(--u-ink-2); }
+body[data-game="k-ho-tyo"] .stat-val { font-size: 18px; font-weight: 700; color: var(--u-ink); }
+body[data-game="k-ho-tyo"] .final-score-box {
+  width: 100%;
+  background: var(--u-leaf-tint);
+  border: 1.5px solid #CBE1C6;
+  border-radius: 18px;
+  padding: 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+body[data-game="k-ho-tyo"] .final-score-label { font-size: 15px; font-weight: 700; color: var(--u-leaf-deep); }
+body[data-game="k-ho-tyo"] .final-score-num { font-size: 40px; font-weight: 700; color: var(--u-leaf-deep); }
+body[data-game="k-ho-tyo"] .modal-actions { width: 100%; margin: 0; }
+body[data-game="k-ho-tyo"] .star-rating { margin: 0 0 4px; }
+body[data-game="k-ho-tyo"] .big-trophy { margin: 0 0 4px; animation: none; }
+body[data-game="k-ho-tyo"] .trophy-header { margin: 0; }
+body[data-game="k-ho-tyo"] .streak-banner {
+  background: var(--u-plum) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -12px rgba(36, 21, 28, .6);
+}
+
+/* K ho tyo: hint + mute + badge in the HUD */
+body[data-game="k-ho-tyo"] .hint-btn { position: relative; }
+body[data-game="k-ho-tyo"] .hint-btn .btn-icon,
+body[data-game="k-ho-tyo"] .hint-btn .icon { font-size: 0 !important; width: 22px; height: 22px; display: block; background-color: var(--u-gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game="k-ho-tyo"] .hint-btn .badge {
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--u-plum);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid var(--u-paper);
+}
+
+/* Gallery stays a full-screen page inside the game */
+body[data-game="k-ho-tyo"] #galleryModal {
+  background: var(--u-paper) !important;
+  background-image: radial-gradient(circle at 1px 1px, rgba(82, 20, 47, .08) 1px, transparent 0) !important;
+  background-size: 20px 20px !important;
+  padding: 0 !important;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden !important;
+}
+body[data-game="k-ho-tyo"] #galleryModal .hud-header {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+body[data-game="k-ho-tyo"] #galleryBackBtn.back-btn {
+  width: 46px;
+  height: 46px;
+  background: var(--u-surface);
+  border: 1.5px solid var(--u-line);
+  box-shadow: none;
+  color: var(--u-ink);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+}
+body[data-game="k-ho-tyo"] .gallery-content { padding: 16px 16px 28px; gap: 22px; }
+body[data-game="k-ho-tyo"] .category-title-wrapper { border-bottom: 1.5px solid var(--u-line); padding-bottom: 8px; }
+body[data-game="k-ho-tyo"] .category-title {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--u-ink);
+}
+body[data-game="k-ho-tyo"] .category-total { font-size: 14px; color: var(--u-ink-2); }
+body[data-game="k-ho-tyo"] .gallery-card {
+  background: var(--u-surface);
+  border: 1.5px solid var(--u-line);
+  border-radius: 18px;
+  box-shadow: none;
+  padding: 12px 6px;
+  gap: 8px;
+}
+body[data-game="k-ho-tyo"] .gallery-card:hover { transform: none; border-color: var(--u-line-strong); box-shadow: none; }
+body[data-game="k-ho-tyo"] .gallery-icon-container { width: 46px; height: 46px; }
+body[data-game="k-ho-tyo"] .gallery-name { font-size: 14px; font-weight: 700; color: var(--u-ink); }
+
+/* ------------------------------------------------------------
+   Pani Phoka — calm mode cards instead of glossy gradients
+   ------------------------------------------------------------ */
+
+body[data-game="pani-phoka"] .btn.btn-mode {
+  height: auto;
+  min-height: 72px;
+  padding: 12px 14px 12px 20px;
+  border-radius: 20px;
+  border: 2px solid var(--u-line);
+  background: var(--u-surface);
+  box-shadow: 0 1px 2px rgba(36, 21, 28, .05);
+  color: var(--u-ink);
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+body[data-game="pani-phoka"] .btn.btn-mode::before { display: none; }
+body[data-game="pani-phoka"] .btn.btn-mode:active { transform: scale(.975); }
+body[data-game="pani-phoka"] .btn.btn-mode.btn-letters { background: var(--u-blue-tint); border-color: #C4D8EA; }
+body[data-game="pani-phoka"] .btn.btn-mode.btn-numbers { background: var(--u-plum-tint); border-color: #E1C9D5; }
+body[data-game="pani-phoka"] .btn.btn-mode.btn-symbols { background: var(--u-leaf-tint); border-color: #C7DEC1; }
+body[data-game="pani-phoka"] .mode-selection-panel { gap: 10px; margin: 0; width: 100%; }
+body[data-game="pani-phoka"] .char-bubble {
+  width: 36px;
+  height: 36px;
+  background: var(--u-surface);
+  border: 1.5px solid rgba(36, 21, 28, .12);
+  color: var(--u-ink);
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+body[data-game="pani-phoka"] .game-title { font-size: 31px; }
+body[data-game="pani-phoka"] .keyboard-button {
+  background: var(--u-surface);
+  color: var(--u-ink);
+  border: 1.5px solid var(--u-line-strong);
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  min-height: 50px;
+  padding: 10px 20px;
+  box-shadow: var(--u-shadow-card);
+}
+
+/* Decorative emoji replacements: trophy, stars, streak */
+body[data-game="k-ho-tyo"] .hs-cup {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M7 3h10v8a5 5 0 0 1-4 4.9V19h3v2H8v-2h3v-3.1A5 5 0 0 1 7 11V3zm-3 2h2v5a3 3 0 0 1-2-2.8V5zm18 0v2.2A3 3 0 0 1 20 10V5h2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M7 3h10v8a5 5 0 0 1-4 4.9V19h3v2H8v-2h3v-3.1A5 5 0 0 1 7 11V3zm-3 2h2v5a3 3 0 0 1-2-2.8V5zm18 0v2.2A3 3 0 0 1 20 10V5h2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game] .star {
+  font-size: 0 !important;
+  width: 34px;
+  height: 34px;
+  display: inline-block;
+  background-color: #F2B33D;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game] .star-rating { display: flex; justify-content: center; align-items: center; gap: 4px; }
+body[data-game="k-ho-tyo"] .streak-banner { display: inline-flex; align-items: center; gap: 7px; top: auto !important; bottom: 16px; z-index: 12; }
+body[data-game="k-ho-tyo"] .streak-banner::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background-color: #F2B33D;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.2.9-3.8 2.2-5 0 1.8.9 2.9 1.8 3.1C10 8 10.8 4.8 12 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.2.9-3.8 2.2-5 0 1.8.9 2.9 1.8 3.1C10 8 10.8 4.8 12 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[data-game] .um-trophy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 4px;
+  animation: none;
+}
+body[data-game] .um-trophy svg { width: 100%; height: 100%; display: block; }
+
+body[data-game="chara-udi"] .start-buttons-container { gap: 10px !important; }
+body[data-game="chara-udi"] .how-to-play-box { margin: 0; }
+
+/* ------------------------------------------------------------
+   Small screens: keep the card comfortable and scrollable
+   ------------------------------------------------------------ */
+
+@media (max-height: 620px) {
+  body[data-game] .overlay-content,
+  body[data-game] .glass-card { padding: 18px 16px; gap: 10px; }
+  body[data-game] .um-logo { width: 84px; height: 84px; }
+  body[data-game] .game-title { font-size: 27px; }
+  body[data-game] .btn,
+  body[data-game] .primary-btn,
+  body[data-game] .secondary-btn { min-height: 54px; font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-game] *,
+  body[data-game] *::before,
+  body[data-game] *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
