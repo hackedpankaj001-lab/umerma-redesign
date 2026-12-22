@@ -1,5 +1,7 @@
 # Umerma — Redesign
 
+**Live site:** https://hackedpankaj001-lab.github.io/umerma-redesign/
+
 A senior-first learning app for Nepali older adults: a practice digital wallet, QR payments, phone-call practice, lessons, and five original mini-games. Everything runs in the browser with plain HTML, CSS and JavaScript — no build step and no backend.
 
 ## What's inside
